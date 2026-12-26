@@ -1,0 +1,43 @@
+name: "ReVISE Verify — Polyglot AST/CPG & EVM Gas Guard"
+description: "Static AST/CPG architecture verification, business-logic preservation proof & EVM deploy-gas guard for Solidity, Rust & Go."
+author: "ReVISE Verify"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  api-key:
+    description: "Workspace-scoped ReVISE API key (rv_live_...) bound to your GitHub user or organization."
+    required: true
+  deep-verify:
+    description: "Set to 'true' to consume 1 Carbon session for Verified Unified Diff Patch + EVM Deploy-Gas Scorecard (default 'false' = $0 static PR check)."
+    required: false
+    default: "false"
+  fail-on-severity:
+    description: "Minimum finding severity that fails the workflow step (CRITICAL, HIGH, MEDIUM, LOW, NONE)."
+    required: false
+    default: "HIGH"
+  api-url:
+    description: "ReVISE Verify SaaS base URL."
+    required: false
+    default: "https://reviseverify.com"
+  github-token:
+    description: "GitHub token used to post or update the pull request verification comment."
+    required: false
+    default: "${{ github.token }}"
+
+outputs:
+  job-id:
+    description: "Verification job UUID."
+  total-findings:
+    description: "Total findings detected in workspace."
+  blocking-findings:
+    description: "Number of findings meeting or exceeding fail-on-severity."
+  report-url:
+    description: "Full 4-Part Remediation report URL."
+  attestation-sha256:
+    description: "Cryptographic SHA-256 report attestation digest."
+
+runs:
+  using: "node20"
+  main: "dist/index.js"

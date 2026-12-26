@@ -1,0 +1,12 @@
+{
+  "name": "@sla/revise-verify-github-action",
+  "version": "1.5.0",
+  "private": true,
+  "description": "Standalone Node 20 GitHub Marketplace Action for ReVISE Verify (OIDC-bound Polyglot AST/CPG & EVM Gas Guard)",
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "echo \"Tested via web-cockpit TC-OIDC-CI suite\""
+  }
+}
